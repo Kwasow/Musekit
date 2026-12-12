@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.error
+package com.kwasow.musekit.ui.screens.home.error
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

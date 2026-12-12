@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.fork
+package com.kwasow.musekit.ui.screens.home.fork
 
 import android.content.Context
 import androidx.compose.runtime.getValue

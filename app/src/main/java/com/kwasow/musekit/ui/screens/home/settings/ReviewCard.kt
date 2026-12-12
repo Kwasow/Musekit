@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.settings
+package com.kwasow.musekit.ui.screens.home.settings
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically

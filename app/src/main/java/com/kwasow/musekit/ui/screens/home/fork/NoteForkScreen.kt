@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.fork
+package com.kwasow.musekit.ui.screens.home.fork
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,7 +20,7 @@ import com.kwasow.musekit.extensions.allowSleep
 import com.kwasow.musekit.extensions.preventSleep
 import com.kwasow.musekit.ui.components.PilledTabItem
 import com.kwasow.musekit.ui.components.PilledTabRow
-import com.kwasow.musekit.ui.screens.error.ErrorScreen
+import com.kwasow.musekit.ui.screens.home.error.ErrorScreen
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
