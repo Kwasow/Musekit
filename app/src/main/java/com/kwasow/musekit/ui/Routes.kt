@@ -4,8 +4,10 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Timer
 import com.kwasow.musekit.R
 import com.kwasow.musekit.ui.components.RouteIcon
 import kotlinx.serialization.Serializable
@@ -35,7 +37,7 @@ enum class TopLevelRoute(
     ),
     METRONOME(
         nameId = R.string.metronome,
-        icon = RouteIcon.Drawable(R.drawable.ic_metronome, null),
+        icon = RouteIcon.Vector(Icons.Outlined.Timer, Icons.Filled.Timer),
         route = Metronome,
     ),
     SETTINGS(
