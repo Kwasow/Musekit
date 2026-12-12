@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.metronome
+package com.kwasow.musekit.ui.screens.home.metronome
 
 import android.content.ComponentName
 import android.content.Context

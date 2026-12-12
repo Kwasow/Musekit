@@ -11,6 +11,18 @@ import com.kwasow.musekit.ui.components.RouteIcon
 import kotlinx.serialization.Serializable
 
 // ====== Main routes
+@Serializable
+object Main
+
+@Serializable
+object NoteFork
+
+@Serializable
+object Metronome
+
+@Serializable
+object Settings
+
 enum class TopLevelRoute(
     @StringRes val nameId: Int,
     val icon: RouteIcon,
@@ -40,15 +52,6 @@ enum class TopLevelRoute(
 
     operator fun component3(): Any = route
 }
-
-@Serializable
-object NoteFork
-
-@Serializable
-object Metronome
-
-@Serializable
-object Settings
 
 // ====== Subroutes
 @Serializable

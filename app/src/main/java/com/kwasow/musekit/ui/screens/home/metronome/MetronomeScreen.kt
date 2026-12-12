@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.metronome
+package com.kwasow.musekit.ui.screens.home.metronome
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -42,7 +42,6 @@ import com.kwasow.musekit.R
 import com.kwasow.musekit.extensions.allowSleep
 import com.kwasow.musekit.extensions.preventSleep
 import com.kwasow.musekit.ui.components.PlayPauseButton
-import com.kwasow.musekit.ui.composition.LocalMusekitNavigation
 import com.kwasow.musekit.ui.dialogs.SetBeatDialog
 import com.kwasow.musekit.utils.ScreenUtils
 import kotlinx.coroutines.launch
@@ -50,7 +49,7 @@ import org.koin.androidx.compose.koinViewModel
 
 // ======= Public composables
 @Composable
-fun MetronomeScreen() {
+fun MetronomeScreen(navigateToWorklog: () -> Unit) {
     val viewModel = koinViewModel<MetronomeScreenViewModel>()
     val bpm by viewModel.metronomeBpm.collectAsState()
 
@@ -69,10 +68,12 @@ fun MetronomeScreen() {
         if (ScreenUtils.isWide()) {
             WideView(
                 onOpenSetBeatDialog = { showSetBeatDialog = true },
+                navigateToWorklog = navigateToWorklog,
             )
         } else {
             DefaultView(
                 onOpenSetBeatDialog = { showSetBeatDialog = true },
+                navigateToWorklog = navigateToWorklog,
             )
         }
     }
@@ -89,7 +90,10 @@ fun MetronomeScreen() {
 // ====== Private composables
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DefaultView(onOpenSetBeatDialog: () -> Unit) {
+private fun DefaultView(
+    onOpenSetBeatDialog: () -> Unit,
+    navigateToWorklog: () -> Unit,
+) {
     val scaffoldState = rememberBottomSheetScaffoldState()
     val coroutineScope = rememberCoroutineScope()
 
@@ -110,12 +114,16 @@ private fun DefaultView(onOpenSetBeatDialog: () -> Unit) {
                     scaffoldState.bottomSheetState.partialExpand()
                 }
             },
+            navigateToWorklog = navigateToWorklog,
         )
     }
 }
 
 @Composable
-private fun WideView(onOpenSetBeatDialog: () -> Unit) {
+private fun WideView(
+    onOpenSetBeatDialog: () -> Unit,
+    navigateToWorklog: () -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxSize(),
         verticalAlignment = Alignment.CenterVertically,
@@ -127,6 +135,7 @@ private fun WideView(onOpenSetBeatDialog: () -> Unit) {
                     .fillMaxHeight()
                     .padding(16.dp),
             closeBottomSheet = {},
+            navigateToWorklog = navigateToWorklog,
         )
 
         MetronomeSettings(
@@ -143,9 +152,10 @@ private fun WideView(onOpenSetBeatDialog: () -> Unit) {
 private fun MainView(
     closeBottomSheet: () -> Unit,
     modifier: Modifier = Modifier,
+    navigateToWorklog: () -> Unit,
 ) {
     Box(modifier = modifier) {
-        TopBar()
+        TopBar(navigateToWorklog = navigateToWorklog)
 
         Column(
             modifier =
@@ -163,9 +173,7 @@ private fun MainView(
 }
 
 @Composable
-private fun TopBar() {
-    val (navigateToWorklog, _) = LocalMusekitNavigation.current
-
+private fun TopBar(navigateToWorklog: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,

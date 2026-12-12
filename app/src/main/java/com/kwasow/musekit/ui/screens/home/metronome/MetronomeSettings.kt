@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.metronome
+package com.kwasow.musekit.ui.screens.home.metronome
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

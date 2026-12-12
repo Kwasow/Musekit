@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.settings
+package com.kwasow.musekit.ui.screens.home.settings
 
 import android.os.Build
 import androidx.compose.foundation.Image
