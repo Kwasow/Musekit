@@ -24,3 +24,6 @@
 -keepclassmembers class * extends com.google.protobuf.GeneratedMessageLite {
     <fields>;
 }
+
+# Use R8 optimizations, but without obfuscation
+-dontobfuscate
