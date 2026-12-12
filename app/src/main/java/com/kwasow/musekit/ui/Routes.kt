@@ -1,27 +1,55 @@
 package com.kwasow.musekit.ui
 
-import androidx.compose.ui.graphics.painter.Painter
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Settings
+import com.kwasow.musekit.R
+import com.kwasow.musekit.ui.components.RouteIcon
 import kotlinx.serialization.Serializable
 
-data class TopLevelRoute<T : Any>(
-    val name: String,
-    val route: T,
-    val icon: Painter,
-)
-
 // ====== Main routes
-@Serializable
-object Main
+enum class TopLevelRoute(
+    @StringRes val nameId: Int,
+    val icon: RouteIcon,
+    val route: Any,
+) {
+    NOTE_FORK(
+        nameId = R.string.tuning,
+        icon = RouteIcon.Vector(Icons.Outlined.MusicNote, Icons.Filled.MusicNote),
+        route = NoteFork,
+    ),
+    METRONOME(
+        nameId = R.string.metronome,
+        icon = RouteIcon.Drawable(R.drawable.ic_metronome, null),
+        route = Metronome,
+    ),
+    SETTINGS(
+        nameId = R.string.settings,
+        icon = RouteIcon.Vector(Icons.Outlined.Settings, Icons.Filled.Settings),
+        route = Settings,
+    ),
+    ;
 
-@Serializable
-object Worklog
+    @StringRes
+    operator fun component1(): Int = nameId
 
-// ====== Nested routes
-@Serializable
-object Metronome
+    operator fun component2(): RouteIcon = icon
+
+    operator fun component3(): Any = route
+}
 
 @Serializable
 object NoteFork
 
 @Serializable
+object Metronome
+
+@Serializable
 object Settings
+
+// ====== Subroutes
+@Serializable
+object Worklog

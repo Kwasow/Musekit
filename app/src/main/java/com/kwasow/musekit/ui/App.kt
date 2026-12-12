@@ -1,7 +1,5 @@
 package com.kwasow.musekit.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -12,18 +10,17 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScope
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.res.painterResource
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.kwasow.musekit.R
 import com.kwasow.musekit.extensions.fadeComposable
 import com.kwasow.musekit.ui.composition.LocalMusekitNavigation
 import com.kwasow.musekit.ui.composition.MusekitNavigation
@@ -40,30 +37,10 @@ fun App() {
     val navBackStackEntry = navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry.value?.destination
 
-    val topLevelRoutes =
-        listOf(
-            TopLevelRoute(
-                stringResource(id = R.string.tuning),
-                NoteFork,
-                rememberVectorPainter(Icons.Outlined.MusicNote),
-            ),
-            TopLevelRoute(
-                stringResource(id = R.string.metronome),
-                Metronome,
-                painterResource(R.drawable.ic_metronome),
-            ),
-            TopLevelRoute(
-                stringResource(id = R.string.settings),
-                Settings,
-                rememberVectorPainter(Icons.Outlined.Settings),
-            ),
-        )
-
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             musekitMainNavigation(
                 navController = navController,
-                topLevelRoutes = topLevelRoutes,
                 currentDestination = currentDestination,
             )
         },
@@ -76,10 +53,12 @@ fun App() {
 @Composable
 private fun MainContent(navController: NavHostController) {
     val musekitNavigation =
-        MusekitNavigation(
-            navigateToWorklog = { navController.navigate(Worklog) },
-            navigateBack = { navController.popBackStack() },
-        )
+        remember(navController) {
+            MusekitNavigation(
+                navigateToWorklog = { navController.navigate(Worklog) },
+                navigateBack = { navController.popBackStack() },
+            )
+        }
 
     CompositionLocalProvider(LocalMusekitNavigation provides musekitNavigation) {
         NavHost(
@@ -99,41 +78,41 @@ private fun musekitMainNavigationSuiteType(
     currentDestination: NavDestination?,
 ): NavigationSuiteType {
     val adaptiveInfo = currentWindowAdaptiveInfoV2()
+    val isTopLevel =
+        currentDestination == null ||
+            TopLevelRoute.entries.any { (_, _, route) ->
+                currentDestination.hierarchy.any { it.hasRoute(route::class) }
+            }
 
-    return if (
-        currentDestination?.hierarchy?.any {
-            it.hasRoute(Worklog::class)
-        } == true
-    ) {
-        NavigationSuiteType.None
-    } else if (ScreenUtils.isWide()) {
-        NavigationSuiteType.NavigationRail
-    } else {
-        NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
+    return when {
+        !isTopLevel -> NavigationSuiteType.None
+        ScreenUtils.isWide() -> NavigationSuiteType.NavigationRail
+        else -> NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
     }
 }
 
 private fun NavigationSuiteScope.musekitMainNavigation(
     navController: NavController,
-    topLevelRoutes: List<TopLevelRoute<*>>,
     currentDestination: NavDestination?,
 ) {
-    topLevelRoutes.forEach { (name, route, icon) ->
+    TopLevelRoute.entries.forEach { (nameId, icon, route) ->
+        val selected =
+            currentDestination?.hierarchy?.any {
+                it.hasRoute(route::class)
+            } == true
+
         item(
             icon = {
                 Icon(
-                    painter = icon,
-                    contentDescription = name,
+                    painter = if (selected) icon.filledPainter() else icon.outlinedPainter(),
+                    contentDescription = stringResource(id = nameId),
                 )
             },
-            label = { Text(name) },
-            selected =
-                currentDestination?.hierarchy?.any {
-                    it.hasRoute(route::class)
-                } == true,
+            label = { Text(stringResource(id = nameId)) },
+            selected = selected,
             onClick = {
                 navController.navigate(route) {
-                    popUpTo(navController.graph.startDestinationId) {
+                    popUpTo(navController.graph.findStartDestination().id) {
                         saveState = true
                     }
                     launchSingleTop = true
