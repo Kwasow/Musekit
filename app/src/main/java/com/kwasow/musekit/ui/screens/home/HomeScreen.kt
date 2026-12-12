@@ -15,14 +15,14 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.kwasow.musekit.extensions.fadeComposable
 import com.kwasow.musekit.ui.Metronome
 import com.kwasow.musekit.ui.NoteFork
 import com.kwasow.musekit.ui.Settings
 import com.kwasow.musekit.ui.TopLevelRoute
+import com.kwasow.musekit.ui.components.FadeNavHost
 import com.kwasow.musekit.ui.screens.home.fork.NoteForkScreen
 import com.kwasow.musekit.ui.screens.home.metronome.MetronomeScreen
 import com.kwasow.musekit.ui.screens.home.settings.SettingsScreen
@@ -53,13 +53,13 @@ private fun MainContent(
     navController: NavHostController,
     navigateToWorklog: () -> Unit,
 ) {
-    NavHost(
+    FadeNavHost(
         navController = navController,
         startDestination = NoteFork,
     ) {
-        fadeComposable<NoteFork> { NoteForkScreen() }
-        fadeComposable<Metronome> { MetronomeScreen(navigateToWorklog = navigateToWorklog) }
-        fadeComposable<Settings> { SettingsScreen() }
+        composable<NoteFork> { NoteForkScreen() }
+        composable<Metronome> { MetronomeScreen(navigateToWorklog = navigateToWorklog) }
+        composable<Settings> { SettingsScreen() }
     }
 }
 

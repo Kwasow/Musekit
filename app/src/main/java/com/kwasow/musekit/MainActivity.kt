@@ -7,14 +7,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.kwasow.musekit.extensions.fadeComposable
 import com.kwasow.musekit.managers.PreferencesManager
 import com.kwasow.musekit.managers.ReviewManager
 import com.kwasow.musekit.managers.UpdateManager
 import com.kwasow.musekit.ui.Main
 import com.kwasow.musekit.ui.Worklog
+import com.kwasow.musekit.ui.components.FadeNavHost
 import com.kwasow.musekit.ui.screens.home.HomeScreen
 import com.kwasow.musekit.ui.screens.worklog.WorklogScreen
 import com.kwasow.musekit.ui.theme.MusekitTheme
@@ -48,11 +48,11 @@ class MainActivity : ComponentActivity() {
         val navController = rememberNavController()
 
         MusekitTheme(nightMode = nightMode) {
-            NavHost(
+            FadeNavHost(
                 navController = navController,
                 startDestination = Main,
             ) {
-                fadeComposable<Main> {
+                composable<Main> {
                     HomeScreen(
                         navigateToWorklog = {
                             navController.navigate(Worklog) {
@@ -62,7 +62,7 @@ class MainActivity : ComponentActivity() {
                         },
                     )
                 }
-                fadeComposable<Worklog> {
+                composable<Worklog> {
                     WorklogScreen(
                         navigateBack = { navController.popBackStack<Worklog>(inclusive = true) },
                     )
