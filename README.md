@@ -1,5 +1,7 @@
 # Musekit
 
+**Repository migrated to [Codeberg](https://codeberg.org/kwasow/Musekit)**
+
 <p>
 <a href="https://github.com/Kwasow/Musekit/actions/workflows/android.yml"><img src="https://github.com/Kwasow/Musekit/actions/workflows/android.yml/badge.svg" alt="Build status"></a>
 <a href="https://github.com/Kwasow/Musekit/actions/workflows/ktlint.yml"><img src="https://github.com/Kwasow/Musekit/actions/workflows/ktlint.yml/badge.svg" alt="ktlint status"></a>
