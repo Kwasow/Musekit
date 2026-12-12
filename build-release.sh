@@ -11,12 +11,12 @@ docker run --rm -it \
   -w /musekit \
   -u "$(id -u):$(id -g)" \
   "musekit_build" \
-  bash -c "./gradlew assembleRelease"
+  bash -c "./gradlew assembleFossRelease"
 
 # Setup signing
 BUILD_TOOLS_LATEST=$(ls "$ANDROID_HOME/build-tools" | grep -v -- '-rc' | sort -V | tail -n 1)
-IN="app/build/outputs/apk/release/app-release-unsigned.apk"
-OUT="app/release/app-release.apk"
+IN="app/build/outputs/apk/foss/release/app-foss-release-unsigned.apk"
+OUT="app/foss/release/app-foss-release.apk"
 
 # Sign apk
 $ANDROID_HOME/build-tools/$BUILD_TOOLS_LATEST/apksigner sign \
