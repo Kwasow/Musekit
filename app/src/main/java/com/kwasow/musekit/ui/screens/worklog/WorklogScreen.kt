@@ -35,7 +35,6 @@ import com.kwasow.musekit.extensions.musekitItems
 import com.kwasow.musekit.room.PracticeSession
 import com.kwasow.musekit.ui.components.ListEntry
 import com.kwasow.musekit.ui.components.MusekitLazyGrid
-import com.kwasow.musekit.ui.composition.LocalMusekitNavigation
 import org.koin.compose.viewmodel.koinViewModel
 import java.time.LocalDate
 import java.time.Month
@@ -44,18 +43,24 @@ import kotlin.collections.forEach
 
 // ====== Public composables
 @Composable
-fun WorklogScreen() {
+fun WorklogScreen(navigateBack: () -> Unit) {
     val viewModel = koinViewModel<WorklogScreenViewModel>()
     val practiceSessions by viewModel.practiceSessions.collectAsState()
 
-    WorklogScreen(practiceSessions = practiceSessions)
+    WorklogScreen(
+        practiceSessions = practiceSessions,
+        navigateBack = navigateBack,
+    )
 }
 
 // ====== Private composables
 @Composable
-private fun WorklogScreen(practiceSessions: List<MonthPracticeSessions>) {
+private fun WorklogScreen(
+    practiceSessions: List<MonthPracticeSessions>,
+    navigateBack: () -> Unit,
+) {
     Scaffold(
-        topBar = { TopBar() },
+        topBar = { TopBar(navigateBack = navigateBack) },
     ) { paddingValues ->
         MainView(
             paddingValues = paddingValues,
@@ -66,9 +71,7 @@ private fun WorklogScreen(practiceSessions: List<MonthPracticeSessions>) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TopBar() {
-    val (_, navigateBack) = LocalMusekitNavigation.current
-
+private fun TopBar(navigateBack: () -> Unit) {
     CenterAlignedTopAppBar(
         title = { Text(text = stringResource(id = R.string.practice_history)) },
         navigationIcon = {
@@ -185,7 +188,7 @@ private fun PhonePortraitPreview() {
             ),
         )
 
-    WorklogScreen(practiceSessions = monthlySessions)
+    WorklogScreen(practiceSessions = monthlySessions, navigateBack = {})
 }
 
 @Composable
@@ -229,7 +232,7 @@ private fun PhoneLandscapePreview() {
             ),
         )
 
-    WorklogScreen(practiceSessions = monthlySessions)
+    WorklogScreen(practiceSessions = monthlySessions, navigateBack = {})
 }
 
 @Composable
@@ -273,7 +276,7 @@ private fun TabletPortraitPreview() {
             ),
         )
 
-    WorklogScreen(practiceSessions = monthlySessions)
+    WorklogScreen(practiceSessions = monthlySessions, navigateBack = {})
 }
 
 @Composable
@@ -317,5 +320,5 @@ private fun TabletLandscapePreview() {
             ),
         )
 
-    WorklogScreen(practiceSessions = monthlySessions)
+    WorklogScreen(practiceSessions = monthlySessions, navigateBack = {})
 }

@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.fork
+package com.kwasow.musekit.ui.screens.home.fork
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

@@ -1,4 +1,4 @@
-package com.kwasow.musekit.ui.screens.settings
+package com.kwasow.musekit.ui.screens.home.settings
 
 import android.content.Context
 import android.content.Intent
